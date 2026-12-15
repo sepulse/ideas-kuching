@@ -1,0 +1,14 @@
+# Senarai benarkan (allowlist): hanya fail laman awam diterbitkan oleh Worker.
+# Semua fail lain — termasuk PDF minit mesyuarat, .git, kod Worker dan
+# fail variasi reka bentuk — tidak akan dimuat naik ke Cloudflare.
+*
+!index.html
+!gaya.css
+!404.html
+!robots.txt
+!sitemap.xml
+!assets/
+!assets/**
+!logo/
+!logo/**
+*.pdf

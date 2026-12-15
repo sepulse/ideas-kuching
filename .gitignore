@@ -1,2 +1,7 @@
 # Elak dokumen dalaman / minit mesyuarat (mengandungi nombor KP & tandatangan) daripada diterbitkan secara awam
 *.pdf
+
+# Cloudflare Wrangler
+.wrangler/
+node_modules/
+.dev.vars
