@@ -16,8 +16,8 @@ const SECURITY_HEADERS = {
     "img-src 'self' data:",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' https://fonts.gstatic.com",
-    "script-src 'self' 'unsafe-inline'",
-    "connect-src 'self'",
+    "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com",
+    "connect-src 'self' https://cloudflareinsights.com",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self' mailto:",
@@ -30,8 +30,11 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    if (url.hostname === `www.${APEX}`) {
+    const isWww = url.hostname === `www.${APEX}`;
+    const isProdHttp = url.protocol === 'http:' && (url.hostname === APEX || isWww);
+    if (isWww || isProdHttp) {
       url.hostname = APEX;
+      url.protocol = 'https:';
       return Response.redirect(url.toString(), 301);
     }
 

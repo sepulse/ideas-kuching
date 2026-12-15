@@ -12,11 +12,9 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },
-  "observability": { "enabled": true }
-
-  // Aktifkan selepas zon ideaskuching.org berstatus "Active" di Cloudflare:
-  // "routes": [
-  //   { "pattern": "ideaskuching.org", "custom_domain": true },
-  //   { "pattern": "www.ideaskuching.org", "custom_domain": true }
-  // ]
+  "observability": { "enabled": true },
+  "routes": [
+    { "pattern": "ideaskuching.org", "custom_domain": true },
+    { "pattern": "www.ideaskuching.org", "custom_domain": true }
+  ]
 }
