@@ -434,3 +434,33 @@ footer{background:#103f42;color:var(--paper);--focus:var(--sun);padding-top:18px
  .arrived:focus-within{animation:none}
  @keyframes enter-section{from{opacity:0;transform:translateY(28px)}}
 }
+.hero{overflow:clip}
+.hero .panorama{transform-origin:77% 38%;pointer-events:none}
+.hero canvas.panorama{mix-blend-mode:normal}
+.hero .sunset-control{
+ position:absolute;right:clamp(14px,2vw,32px);bottom:16px;display:grid;place-items:center;
+ width:40px;height:40px;border-radius:50%;border:1px solid #fff8;background:#032e28ad;color:white;cursor:pointer
+}
+.hero .sunset-control:hover{background:#073f35}
+.sunset-control:before{content:"";width:11px;height:14px;border-inline:4px solid;box-sizing:border-box}
+.sunset-control.play:before{border:7px solid transparent;border-left:11px solid white;width:0;margin-left:9px}
+.hero .scene{overflow:hidden}
+.hero .scene .panorama{inset:0;height:100%;width:100%;object-position:inherit;z-index:auto}
+.hero h1 span{display:block}
+@keyframes dawn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:no-preference){
+ .hero :is(.tag,h1 span,h1 em,.lead,.actions){animation:dawn .61s cubic-bezier(.18,.74,.24,1) backwards}
+ .hero h1 span{animation-delay:.12s}
+ .hero h1 em{animation-delay:.25s}
+ .hero .lead{animation-delay:.4s}
+ .hero .actions{animation-delay:.56s}
+ .hero .actions:focus-within{animation:none}
+ .hero .btn{transition:transform .23s ease,background-color .23s,color .23s,box-shadow .23s}
+ .hero .btn .arr{transition:transform .24s ease}
+ @media(hover:hover){
+ .hero .btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px #072d2844}
+ .hero .btn.outline:hover .arr{transform:translateY(4px) rotate(90deg)}
+ }
+ .hero .btn:active{transform:translateY(0)}
+}
+@media(max-width:767px){.hero .scene{mask-image:linear-gradient(transparent,#000 23%)}}
