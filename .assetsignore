@@ -11,4 +11,7 @@
 !assets/**
 !logo/
 !logo/**
+# Imej janaan agent lain yang tidak digunakan oleh laman utama
+assets/v2-gpt/
+assets/v2-gemini/
 *.pdf
