@@ -20,3 +20,10 @@ assets/v2-gemini/
 assets/video/
 assets/video-korporat/
 *.pdf
+
+# Hanya poster dengan tajuk rasmi dipaparkan.
+assets/visi.webp
+assets/literasi.webp
+assets/usahawan.webp
+assets/inovasi.webp
+!_redirects
