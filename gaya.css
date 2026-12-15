@@ -264,7 +264,7 @@ footer{background:#103f42;color:var(--paper);--focus:var(--sun);padding-top:18px
 .footer-links a{margin-top:0;min-height:29px;font-size:.95rem;font-weight:550;color:var(--paper);text-decoration:none}
 .footer-links a:hover,.footer-mail:hover{color:var(--sun);text-decoration:underline}
 .footer-scene{
- width:100%;height:max(82px,18.5vw);object-fit:cover;object-position:50% 79.5%;border-radius:0;
+ width:100%;height:clamp(72px,14vw,224px);object-fit:cover;object-position:50% 72%;border-radius:0;
  mask-image:linear-gradient(transparent,#000 14%);
 }
 .footer-bar{background:#061e20;--focus:var(--sun)}
