@@ -4,6 +4,9 @@
 *
 !index.html
 !gaya.css
+!laman.js
+!en/
+!en/index.html
 !404.html
 !robots.txt
 !sitemap.xml
@@ -14,4 +17,6 @@
 # Imej janaan agent lain yang tidak digunakan oleh laman utama
 assets/v2-gpt/
 assets/v2-gemini/
+assets/video/
+assets/video-korporat/
 *.pdf
