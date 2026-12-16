@@ -464,3 +464,10 @@ footer{background:#103f42;color:var(--paper);--focus:var(--sun);padding-top:18px
  .hero .btn:active{transform:translateY(0)}
 }
 @media(max-width:767px){.hero .scene{mask-image:linear-gradient(transparent,#000 23%)}}
+
+/* Borang hubungi: hantar terus melalui Worker */
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cf-turnstile{margin:4px 0 12px;min-height:65px}
+.send-status{margin-top:12px;font-weight:600}
+.send-status:empty{display:none}
+button[type="submit"]:disabled{opacity:.6;cursor:progress}

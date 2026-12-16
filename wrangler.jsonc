@@ -13,6 +13,15 @@
     "not_found_handling": "404-page"
   },
   "observability": { "enabled": true },
+  // Borang hubungi. Rahsia (RESEND_API_KEY, TURNSTILE_SECRET_KEY) disimpan dengan `wrangler secret put`.
+  "vars": {
+    "EMAIL_TO": "hello@ideaskuching.org",
+    "EMAIL_FROM": "Borang Laman IDEAS Kuching <borang@mail.ideaskuching.org>",
+    "TURNSTILE_SITE_KEY": "0x4AAAAAAGyIy0ODqEdpAWY3"
+  },
+  "ratelimits": [
+    { "name": "HUBUNGI_LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }
+  ],
   "routes": [
     { "pattern": "ideaskuching.org", "custom_domain": true },
     { "pattern": "www.ideaskuching.org", "custom_domain": true }

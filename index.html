@@ -31,7 +31,7 @@
   <link rel="icon" href="/assets/ikon.png">
   <link rel="preload" href="/assets/sungai.webp" as="image" fetchpriority="high">
   <link rel="stylesheet" href="/gaya.css">
-  <script defer src="/laman.js"></script><script defer src="/senja.js"></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script><script defer src="/laman.js"></script><script defer src="/senja.js"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -384,8 +384,10 @@
    <div class="mail"><svg class="mark mark-envelope" aria-hidden="true" viewBox="0 0 40 40" width="32" height="32" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="3" y="7" width="34" height="26" rx="3"/><path d="m5 10 15 12 15-12"/></svg><a href="mailto:hello@ideaskuching.org">hello@ideaskuching.org</a><button hidden class="copy-chip" data-email-copy><svg class="mark mark-copy" aria-hidden="true" viewBox="0 0 40 40" width="32" height="32" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="13" y="13" width="21" height="22" rx="3"/><path d="M7 27H5V5h22v2"/></svg> Salin e-mel</button></div><small role="status"></small>
    <noscript>Tulis terus ke alamat di atas menggunakan aplikasi e-mel anda.</noscript>
   </div>
-  <form class="contact-form" data-inquiry-form data-email="hello@ideaskuching.org">
+  <form class="contact-form" data-inquiry-form data-email="hello@ideaskuching.org" action="/api/hubungi" method="post">
             <fieldset disabled hidden>
+  <input type="hidden" name="bahasa" value="ms">
+  <div class="hp" aria-hidden="true"><label for="f-laman">Jangan isi medan ini</label><input id="f-laman" name="laman_web" type="text" tabindex="-1" autocomplete="off"></div>
   <div class="form-row">
    <div class="field">
               <label for="f-topik">Tujuan</label>
@@ -415,10 +417,11 @@
               <label for="f-mesej">Butiran ringkas</label>
               <textarea id="f-mesej" name="mesej" rows="4" required placeholder="Ceritakan minat atau idea anda."></textarea>
             </div>
-<p class="form-note">Laman ini menyediakan draf sahaja. Anda sendiri menghantarnya melalui aplikasi e-mel. <a href="/privasi/">Dasar Privasi</a></p><div class="form-actions">
-              <button class="btn btn-dark" type="submit">Buka draf e-mel <svg class="mark mark-arrow" aria-hidden="true" viewBox="0 0 40 40" width="32" height="32" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 20h29m-12-12 12 12-12 12"/></svg></button>
-              <button class="btn btn-line" type="button" data-copy-draft><svg class="mark mark-copy" aria-hidden="true" viewBox="0 0 40 40" width="32" height="32" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="13" y="13" width="21" height="22" rx="3"/><path d="M7 27H5V5h22v2"/></svg> Salin teks</button>
+<div class="cf-turnstile" data-sitekey="" data-language="ms" data-theme="light" data-size="flexible"></div>
+<p class="form-note">Mesej anda dihantar terus kepada pasukan IDEAS Kuching dan hanya digunakan untuk membalas mesej ini. <a href="/privasi/">Dasar Privasi</a></p><div class="form-actions">
+              <button class="btn btn-dark" type="submit">Hantar mesej <svg class="mark mark-arrow" aria-hidden="true" viewBox="0 0 40 40" width="32" height="32" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 20h29m-12-12 12 12-12 12"/></svg></button>
             </div>
+            <p class="draft-status send-status" data-send-status role="status" aria-live="polite"></p>
 
             <div class="draft-box" data-draft-box hidden>
               <div class="draft-box-head">

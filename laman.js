@@ -227,8 +227,76 @@ async function draft(shouldCopy) {
     location.href = 'mailto:'+email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
   }
 }
-form.onsubmit = event => {event.preventDefault();draft(false);};
+// Hantar terus melalui Worker (/api/hubungi). Draf e-mel di atas kekal sebagai sandaran jika penghantaran gagal.
+const sendStatus = $('[data-send-status]');
+const submit = form.querySelector('button[type="submit"]');
+const EMAIL_RE = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:]{2,}$/;
+const PHONE_RE = /^\+?[0-9][0-9\-\s()]{6,19}$/;
+function flag(name, message) {
+  const field = fields[name], hint = $('#'+name+'-error');
+  field.setAttribute('aria-invalid','true');
+  if (hint) { if (message) hint.textContent = message; hint.hidden = false; }
+  return field;
+}
+function check() {
+  let first;
+  for (const name of Object.keys(errors)) {
+    $('#'+name+'-error').textContent = errors[name];
+    if (!fields[name].value.trim()) { const f = flag(name); first ||= f; }
+  }
+  const contact = fields.hubung.value.trim();
+  if (contact && !EMAIL_RE.test(contact) && !PHONE_RE.test(contact)) {
+    const f = flag('hubung', text('Masukkan alamat e-mel atau nombor telefon yang sah.','Enter a valid email address or phone number.'));
+    first ||= f;
+  }
+  if (first) { first.focus({preventScroll:true}); first.scrollIntoView({block:'center'}); }
+  return !first;
+}
+function say(message, isError) {
+  sendStatus.textContent = message;
+  sendStatus.classList.toggle('error', !!isError);
+}
+const FAILED = {
+  turnstile: text('Pengesahan keselamatan belum selesai atau gagal. Sila cuba lagi.','The security check did not complete. Please try again.'),
+  had: text('Terlalu banyak cubaan. Sila tunggu seminit dan cuba lagi.','Too many attempts. Please wait a minute and try again.'),
+};
+form.onsubmit = async event => {
+  event.preventDefault();
+  say('');
+  if (!check()) return;
+  const data = new FormData(form);
+  if (!data.get('cf-turnstile-response')) { say(FAILED.turnstile, true); return; }
+  submit.disabled = true;
+  say(text('Menghantar…','Sending…'));
+  let out = {};
+  try {
+    const res = await fetch(form.action, {method:'POST', body:data, headers:{Accept:'application/json'}});
+    out = await res.json().catch(() => ({}));
+    if (res.ok && out.ok) {
+      form.reset();
+      preview.hidden = true;
+      say(text('Terima kasih. Mesej anda telah diterima dan kami akan menghubungi anda.','Thank you. Your message has been received and we will get back to you.'));
+      return;
+    }
+  } catch {}
+  finally {
+    submit.disabled = false;
+    if (window.turnstile) window.turnstile.reset();
+  }
+  if (out.ralat === 'medan' && Array.isArray(out.medan)) {
+    let first;
+    for (const name of out.medan) if (fields[name]) { const f = flag(name); first ||= f; }
+    if (first) first.focus();
+    say(text('Sila semak medan yang ditanda.','Please check the highlighted fields.'), true);
+  } else if (FAILED[out.ralat]) {
+    say(FAILED[out.ralat], true);
+  } else {
+    // Sandaran: tunjuk draf supaya pengunjung masih boleh menghantar melalui e-mel.
+    await draft(null);
+    say(text('Mesej tidak dapat dihantar buat masa ini. Salin draf di bawah dan e-mel ke ','Your message could not be sent right now. Copy the draft below and email it to ')+email+'.', true);
+  }
+};
 form.noValidate = true;
-$('[data-copy-draft]').onclick = $('[data-copy-preview]').onclick = () => draft(true);
+$('[data-copy-preview]').onclick = () => draft(true);
 $('fieldset').disabled = false;
 $('fieldset').hidden = false;
