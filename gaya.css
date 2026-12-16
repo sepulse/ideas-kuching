@@ -178,6 +178,14 @@ h1 em{display:block;font-weight:400;color:#ffca69;letter-spacing:-.05em}
 .missions .poster{margin-top:2px}
 #viewer{border-radius:12px;padding-top:4px}
 #viewer img{max-height:calc(100dvh - 112px);width:auto;max-width:100%;object-fit:contain;border-radius:0}
+/* Planned initiatives */
+.plans{padding-block:clamp(56px,5.3vw,84px)}
+.plans p:not(.tag){color:var(--secondary)}
+.plan-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,2.4vw,40px);list-style:none;margin:32px 0 0;padding:0}
+.plan-list li{border-top:1px solid #c2ccc2;padding-top:22px}
+.plan-list h3{font-size:clamp(1.2rem,1.6vw,1.5rem);line-height:1.25;letter-spacing:-.025em;font-weight:700}
+.plan-list p{margin-top:8px;font-size:1.025rem;line-height:1.5}
+@media(max-width:767px){.plans{padding-block:42px}.plan-list{grid-template-columns:1fr;gap:20px;margin-top:24px}.plan-list li{padding-top:18px}}
 /* Participation */
 .join{background:var(--deep)}
 .choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4vw;margin-top:30px}

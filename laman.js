@@ -54,7 +54,7 @@ const fragments = [
   ['keahlian','membership'],
   ['literasi','literacy'],['inovasi','innovation'],['usahawan','enterprise'],
   ['atas','top'],['utama','main'],['tentang','about'],['matlamat','goals'],
-  ['program','programmes'],['visi','vision'],['sertai','join'],['soalan','faq'],['kerjasama','contact']
+  ['program','programmes'],['visi','vision'],['rancangan','plans'],['sertai','join'],['soalan','faq'],['kerjasama','contact']
 ];
 function switchLanguage() {
   if ($('.membership').matches(':target')) $('.membership').open = true;
@@ -101,7 +101,7 @@ if ('IntersectionObserver' in window && motion.matches) {
   const items = document.querySelectorAll([
     '.about > *', '.goals-head', '.pillar',
     '.focus > .tag', '.focus > h2', '.stories article',
-    '.statement', '.missions > *', '.join > .wrap > :first-child',
+    '.statement', '.missions > *', '.plans-head', '.plan-list li', '.join > .wrap > :first-child',
     '.choices article', '.membership', '.faq > div', '.contact > .wrap > *'
   ].join(','));
   const entrance = new IntersectionObserver(entries => {
