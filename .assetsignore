@@ -28,3 +28,8 @@ assets/literasi.webp
 assets/usahawan.webp
 assets/inovasi.webp
 !_redirects
+!privasi.css
+!privasi/
+!privasi/index.html
+!en/privacy/
+!en/privacy/index.html
