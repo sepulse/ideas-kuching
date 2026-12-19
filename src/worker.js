@@ -239,8 +239,7 @@ export default {
 
     const isSeoMetaFile =
       url.pathname === '/robots.txt' ||
-      url.pathname === '/sitemap.xml' ||
-      url.pathname === '/manifest.webmanifest';
+      url.pathname === '/sitemap.xml';
 
     if (response.status === 200 && (url.pathname.startsWith('/assets/') || url.pathname === '/favicon.ico')) {
       // Imej, fon dan ikon: cache 30 hari di pelayar, semak semula selepas itu.
