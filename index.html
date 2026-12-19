@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>IDEAS Kuching | Persatuan Inovasi dan Pemerkasaan Digital Kuching</title>
-  <meta name="description" content="Persatuan Inovasi dan Pemerkasaan Digital Kuching (IDEAS Kuching) ialah pertubuhan bukan keuntungan yang merapatkan jurang digital melalui pendidikan, keselamatan siber, keusahawanan dan inovasi komuniti.">
+  <meta name="description" content="Persatuan Inovasi dan Pemerkasaan Digital Kuching (IDEAS Kuching) — NGO di Sarawak bagi literasi digital, keselamatan siber, keusahawanan dan inovasi.">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#103f42">
+  <meta name="theme-color" content="#073f35">
   <link rel="canonical" href="https://ideaskuching.org/">
   <link rel="alternate" hreflang="ms-MY" href="https://ideaskuching.org/">
   <link rel="alternate" hreflang="en-MY" href="https://ideaskuching.org/en/">
@@ -16,19 +16,25 @@
   <meta property="og:locale:alternate" content="en_MY">
   <meta property="og:site_name" content="IDEAS Kuching">
   <meta property="og:title" content="IDEAS Kuching | Idea tempatan, kemahiran digital">
-  <meta property="og:description" content="Pertubuhan bukan keuntungan di Kuching yang merapatkan jurang digital melalui literasi digital, keselamatan siber, keusahawanan dan inovasi komuniti.">
+  <meta property="og:description" content="Persatuan Inovasi dan Pemerkasaan Digital Kuching (IDEAS Kuching) — NGO di Sarawak bagi literasi digital, keselamatan siber, keusahawanan dan inovasi.">
   <meta property="og:url" content="https://ideaskuching.org/">
   <meta property="og:image" content="https://ideaskuching.org/assets/og-ideaskuching.png">
+  <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="IDEAS Kuching — Persatuan Inovasi dan Pemerkasaan Digital Kuching">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="IDEAS Kuching | Idea tempatan, kemahiran digital">
-  <meta name="twitter:description" content="Persatuan Inovasi dan Pemerkasaan Digital Kuching — pertubuhan bukan keuntungan di Kuching.">
+  <meta name="twitter:description" content="Persatuan Inovasi dan Pemerkasaan Digital Kuching (IDEAS Kuching) — NGO di Sarawak bagi literasi digital, keselamatan siber, keusahawanan dan inovasi.">
   <meta name="twitter:image" content="https://ideaskuching.org/assets/og-ideaskuching.png">
   <meta name="twitter:image:alt" content="IDEAS Kuching — Persatuan Inovasi dan Pemerkasaan Digital Kuching">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="/assets/ikon.svg">
-  <link rel="icon" href="/assets/ikon.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="preload" href="/assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/sungai.webp" as="image" fetchpriority="high">
   <link rel="stylesheet" href="/gaya.css">
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script><script defer src="/laman.js"></script><script defer src="/senja.js"></script>
@@ -40,24 +46,55 @@
       "@type": "NGO",
       "@id": "https://ideaskuching.org/#organization",
       "name": "Persatuan Inovasi dan Pemerkasaan Digital Kuching",
+      "legalName": "Persatuan Inovasi dan Pemerkasaan Digital Kuching",
       "alternateName": [
         "IDEAS Kuching",
         "Kuching Innovation and Digital Empowerment Association"
       ],
+      "description": "Pertubuhan bukan keuntungan berdaftar (JPPM: PPM-026-13-15122026) di Kuching, Sarawak yang merapatkan jurang digital melalui literasi digital, keselamatan siber, keusahawanan digital dan inovasi komuniti.",
       "url": "https://ideaskuching.org/",
+      "foundingDate": "2026-12-15",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://ideaskuching.org/assets/logo.png"
+        "@id": "https://ideaskuching.org/#logo",
+        "url": "https://ideaskuching.org/logo/Logo_IDEAS_Kuching.png",
+        "contentUrl": "https://ideaskuching.org/logo/Logo_IDEAS_Kuching.png",
+        "width": 1024,
+        "height": 682,
+        "caption": "Logo rasmi IDEAS Kuching"
+      },
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://ideaskuching.org/assets/og-ideaskuching.png",
+        "width": 1200,
+        "height": 630
       },
       "email": "hello@ideaskuching.org",
-      "areaServed": {
-        "@type": "City",
-        "name": "Kuching",
-        "containedInPlace": {
-          "@type": "State",
-          "name": "Sarawak"
-        }
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "Pertanyaan umum dan kerjasama",
+        "email": "hello@ideaskuching.org",
+        "areaServed": "MY",
+        "availableLanguage": ["ms", "en"]
       },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Kuching",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Sarawak"
+          }
+        },
+        {
+          "@type": "State",
+          "name": "Sarawak",
+          "containedInPlace": {
+            "@type": "Country",
+            "name": "Malaysia"
+          }
+        }
+      ],
       "knowsAbout": [
         "Literasi Digital",
         "Keselamatan Siber",
@@ -84,10 +121,36 @@
       "@id": "https://ideaskuching.org/#website",
       "url": "https://ideaskuching.org/",
       "name": "IDEAS Kuching",
-      "inLanguage": "ms-MY",
+      "alternateName": [
+        "Persatuan Inovasi dan Pemerkasaan Digital Kuching",
+        "ideaskuching.org"
+      ],
+      "inLanguage": ["ms-MY", "en-MY"],
       "publisher": {
         "@id": "https://ideaskuching.org/#organization"
       }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://ideaskuching.org/#webpage",
+      "url": "https://ideaskuching.org/",
+      "name": "IDEAS Kuching | Persatuan Inovasi dan Pemerkasaan Digital Kuching",
+      "description": "Persatuan Inovasi dan Pemerkasaan Digital Kuching (IDEAS Kuching) — NGO di Sarawak bagi literasi digital, keselamatan siber, keusahawanan dan inovasi.",
+      "inLanguage": "ms-MY",
+      "isPartOf": {
+        "@id": "https://ideaskuching.org/#website"
+      },
+      "about": {
+        "@id": "https://ideaskuching.org/#organization"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://ideaskuching.org/assets/og-ideaskuching.png",
+        "width": 1200,
+        "height": 630
+      },
+      "datePublished": "2026-12-15",
+      "dateModified": "2026-12-20"
     },
     {
       "@type": "FAQPage",

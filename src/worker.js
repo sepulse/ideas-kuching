@@ -49,7 +49,12 @@ const PHONE_RE = /^\+?[0-9][0-9\-\s()]{6,19}$/;
 
 // Kod ralat sahaja; teks BM/BI dipaparkan oleh laman.js.
 function json(data, status = 200) {
-  const headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...SECURITY_HEADERS };
+  const headers = {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'no-store',
+    'X-Robots-Tag': 'noindex, nofollow',
+    ...SECURITY_HEADERS,
+  };
   return new Response(JSON.stringify(data), { status, headers });
 }
 
@@ -183,7 +188,10 @@ export default {
 
     if (url.pathname === '/api/hubungi') {
       if (request.method !== 'POST') {
-        return new Response('Kaedah tidak dibenarkan', { status: 405, headers: { Allow: 'POST', ...SECURITY_HEADERS } });
+        return new Response('Kaedah tidak dibenarkan', {
+          status: 405,
+          headers: { Allow: 'POST', 'X-Robots-Tag': 'noindex, nofollow', ...SECURITY_HEADERS },
+        });
       }
       return handleContact(request, env);
     }
@@ -196,16 +204,49 @@ export default {
     }
 
     const assetResponse = await env.ASSETS.fetch(request);
+
+    // Naik taraf ubah hala kanonik ASSETS (307/308 seperti /en -> /en/, /index.html -> /) kepada 301 kekal untuk SEO.
+    if ((assetResponse.status === 307 || assetResponse.status === 308) && assetResponse.headers.get('Location')) {
+      const location = new URL(assetResponse.headers.get('Location'), url);
+      return new Response(null, {
+        status: 301,
+        headers: {
+          Location: location.pathname + location.search,
+          'Cache-Control': 'public, max-age=3600',
+          ...SECURITY_HEADERS,
+        },
+      });
+    }
+
     let response = new Response(assetResponse.body, assetResponse);
 
     for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
       response.headers.set(name, value);
     }
 
+    // Halang domain sandaran (seperti *.workers.dev) daripada diindeks sebagai kandungan pendua.
+    const isLocalHost = url.hostname === 'localhost' || url.hostname === '127.0.0.1';
+    if (url.hostname !== APEX && !isLocalHost) {
+      response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    } else if (response.status === 404) {
+      response.headers.set('X-Robots-Tag', 'noindex, follow');
+    }
+
     const type = response.headers.get('Content-Type') || '';
-    if (response.status === 200 && url.pathname.startsWith('/assets/')) {
+    if (type.toLowerCase() === 'text/html') {
+      response.headers.set('Content-Type', 'text/html; charset=utf-8');
+    }
+
+    const isSeoMetaFile =
+      url.pathname === '/robots.txt' ||
+      url.pathname === '/sitemap.xml' ||
+      url.pathname === '/manifest.webmanifest';
+
+    if (response.status === 200 && (url.pathname.startsWith('/assets/') || url.pathname === '/favicon.ico')) {
       // Imej, fon dan ikon: cache 30 hari di pelayar, semak semula selepas itu.
       response.headers.set('Cache-Control', 'public, max-age=2592000, stale-while-revalidate=86400');
+    } else if (response.status === 200 && isSeoMetaFile) {
+      response.headers.set('Cache-Control', 'public, max-age=3600, must-revalidate');
     } else if (type.includes('text/html') || type.includes('text/css')) {
       response.headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
     }

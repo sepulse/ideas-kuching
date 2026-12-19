@@ -1,4 +1,4 @@
-@font-face{font-family:DM;src:url(/assets/dm-sans.ttf);font-weight:100 1000;font-display:swap}
+@font-face{font-family:DM;src:url(/assets/dm-sans.woff2) format("woff2"),url(/assets/dm-sans.ttf) format("truetype");font-weight:100 1000;font-display:swap}
 *{box-sizing:border-box}
 body{margin:0;background:#fffefa;color:#073f35;font:450 1.08rem/1.7 DM,system-ui,sans-serif;overflow-wrap:anywhere}
 header,.lead div,article{width:min(90%,48rem);margin:auto}

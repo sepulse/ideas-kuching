@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>IDEAS Kuching | Kuching Innovation and Digital Empowerment Association</title>
-  <meta name="description" content="Kuching Innovation and Digital Empowerment Association (IDEAS Kuching) is a non-profit organisation bridging the digital divide through public education, cybersecurity, entrepreneurship and community innovation.">
+  <meta name="description" content="Kuching Innovation and Digital Empowerment Association (IDEAS Kuching) — Sarawak non-profit for digital literacy, cybersecurity, enterprise and innovation.">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#103f42">
+  <meta name="theme-color" content="#073f35">
   <link rel="canonical" href="https://ideaskuching.org/en/">
   <link rel="alternate" hreflang="ms-MY" href="https://ideaskuching.org/">
   <link rel="alternate" hreflang="en-MY" href="https://ideaskuching.org/en/">
@@ -16,19 +16,25 @@
   <meta property="og:locale:alternate" content="ms_MY">
   <meta property="og:site_name" content="IDEAS Kuching">
   <meta property="og:title" content="IDEAS Kuching | Local ideas, digital skills">
-  <meta property="og:description" content="A non-profit organisation in Kuching bridging the digital divide through digital literacy, cybersecurity, entrepreneurship and community innovation.">
+  <meta property="og:description" content="Kuching Innovation and Digital Empowerment Association (IDEAS Kuching) — Sarawak non-profit for digital literacy, cybersecurity, enterprise and innovation.">
   <meta property="og:url" content="https://ideaskuching.org/en/">
   <meta property="og:image" content="https://ideaskuching.org/assets/og-ideaskuching.png">
+  <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="IDEAS Kuching — Kuching Innovation and Digital Empowerment Association">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="IDEAS Kuching | Local ideas, digital skills">
-  <meta name="twitter:description" content="Kuching Innovation and Digital Empowerment Association — a community non-profit in Kuching, Sarawak.">
+  <meta name="twitter:description" content="Kuching Innovation and Digital Empowerment Association (IDEAS Kuching) — Sarawak non-profit for digital literacy, cybersecurity, enterprise and innovation.">
   <meta name="twitter:image" content="https://ideaskuching.org/assets/og-ideaskuching.png">
   <meta name="twitter:image:alt" content="IDEAS Kuching — Kuching Innovation and Digital Empowerment Association">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="/assets/ikon.svg">
-  <link rel="icon" href="/assets/ikon.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="preload" href="/assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/sungai.webp" as="image" fetchpriority="high">
   <link rel="stylesheet" href="/gaya.css">
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script><script defer src="/laman.js"></script><script defer src="/senja.js"></script>
@@ -40,24 +46,55 @@
       "@type": "NGO",
       "@id": "https://ideaskuching.org/#organization",
       "name": "Kuching Innovation and Digital Empowerment Association",
+      "legalName": "Persatuan Inovasi dan Pemerkasaan Digital Kuching",
       "alternateName": [
         "IDEAS Kuching",
         "Persatuan Inovasi dan Pemerkasaan Digital Kuching"
       ],
-      "url": "https://ideaskuching.org/en/",
+      "description": "Registered non-profit association (JPPM: PPM-026-13-15122026) in Kuching, Sarawak bridging the digital divide through digital literacy, cybersecurity, entrepreneurship and community innovation.",
+      "url": "https://ideaskuching.org/",
+      "foundingDate": "2026-12-15",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://ideaskuching.org/assets/logo.png"
+        "@id": "https://ideaskuching.org/#logo",
+        "url": "https://ideaskuching.org/logo/Logo_IDEAS_Kuching.png",
+        "contentUrl": "https://ideaskuching.org/logo/Logo_IDEAS_Kuching.png",
+        "width": 1024,
+        "height": 682,
+        "caption": "Official logo of IDEAS Kuching"
+      },
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://ideaskuching.org/assets/og-ideaskuching.png",
+        "width": 1200,
+        "height": 630
       },
       "email": "hello@ideaskuching.org",
-      "areaServed": {
-        "@type": "City",
-        "name": "Kuching",
-        "containedInPlace": {
-          "@type": "State",
-          "name": "Sarawak"
-        }
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "General inquiries and partnerships",
+        "email": "hello@ideaskuching.org",
+        "areaServed": "MY",
+        "availableLanguage": ["ms", "en"]
       },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Kuching",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Sarawak"
+          }
+        },
+        {
+          "@type": "State",
+          "name": "Sarawak",
+          "containedInPlace": {
+            "@type": "Country",
+            "name": "Malaysia"
+          }
+        }
+      ],
       "knowsAbout": [
         "Digital Literacy",
         "Cybersecurity Awareness",
@@ -75,19 +112,45 @@
       },
       "identifier": {
         "@type": "PropertyValue",
-        "propertyID": "No. Pendaftaran JPPM",
+        "propertyID": "ROS / JPPM Registration Number",
         "value": "PPM-026-13-15122026"
       }
     },
     {
       "@type": "WebSite",
-      "@id": "https://ideaskuching.org/en/#website",
-      "url": "https://ideaskuching.org/en/",
+      "@id": "https://ideaskuching.org/#website",
+      "url": "https://ideaskuching.org/",
       "name": "IDEAS Kuching",
-      "inLanguage": "en-MY",
+      "alternateName": [
+        "Kuching Innovation and Digital Empowerment Association",
+        "ideaskuching.org"
+      ],
+      "inLanguage": ["ms-MY", "en-MY"],
       "publisher": {
         "@id": "https://ideaskuching.org/#organization"
       }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://ideaskuching.org/en/#webpage",
+      "url": "https://ideaskuching.org/en/",
+      "name": "IDEAS Kuching | Kuching Innovation and Digital Empowerment Association",
+      "description": "Kuching Innovation and Digital Empowerment Association (IDEAS Kuching) — Sarawak non-profit for digital literacy, cybersecurity, enterprise and innovation.",
+      "inLanguage": "en-MY",
+      "isPartOf": {
+        "@id": "https://ideaskuching.org/#website"
+      },
+      "about": {
+        "@id": "https://ideaskuching.org/#organization"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://ideaskuching.org/assets/og-ideaskuching.png",
+        "width": 1200,
+        "height": 630
+      },
+      "datePublished": "2026-12-15",
+      "dateModified": "2026-12-20"
     },
     {
       "@type": "FAQPage",

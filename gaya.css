@@ -1,4 +1,4 @@
-@font-face{font-family:DM;src:url(/assets/dm-sans.ttf);font-weight:100 1000;font-display:swap}
+@font-face{font-family:DM;src:url(/assets/dm-sans.woff2) format("woff2"),url(/assets/dm-sans.ttf) format("truetype");font-weight:100 1000;font-display:swap}
 :root{
  --paper:#fffefa;--cream:#f6f2e8;--mist:#e3f2ed;--ink:#073f35;--deep:#07352f;
  --secondary:#405d59;--link:#006b60;--hover:#054d40;--mango:#ffb83e;--sun:#ffd079;--amber:#eba12f;
