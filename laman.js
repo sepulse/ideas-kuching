@@ -53,7 +53,7 @@ window.addEventListener('resize',sizeHeader);
 const fragments = [
   ['keahlian','membership'],
   ['literasi','literacy'],['inovasi','innovation'],['usahawan','enterprise'],
-  ['atas','top'],['utama','main'],['tentang','about'],['matlamat','goals'],
+  ['atas','top'],['utama','main'],['tentang','about'],['jawatankuasa','committee'],['matlamat','goals'],
   ['program','programmes'],['visi','vision'],['rancangan','plans'],['sertai','join'],['soalan','faq'],['kerjasama','contact']
 ];
 function switchLanguage() {
@@ -99,7 +99,7 @@ highlight();
 const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 if ('IntersectionObserver' in window && motion.matches) {
   const items = document.querySelectorAll([
-    '.about > *', '.goals-head', '.pillar',
+    '.about > *', '.ajk-note', '.ajk-list', '.goals-head', '.pillar',
     '.focus > .tag', '.focus > h2', '.stories article',
     '.statement', '.missions > *', '.plans-head', '.plan-list li', '.join > .wrap > :first-child',
     '.choices article', '.membership', '.faq > div', '.contact > .wrap > *'

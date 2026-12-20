@@ -1,5 +1,6 @@
 # Elak dokumen dalaman / minit mesyuarat (mengandungi nombor KP & tandatangan) daripada diterbitkan secara awam
 *.pdf
+_dokumen-ros/
 
 # Cloudflare Wrangler
 .wrangler/

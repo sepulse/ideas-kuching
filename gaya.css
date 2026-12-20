@@ -30,11 +30,10 @@ small,figcaption,.form-note,.opt,.draft-status{font-size:.9375rem;line-height:1.
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}
 .band{padding-block:var(--space)}
 .tag{
- display:flex;align-items:center;gap:16px;
+ display:block;
  font:750 .8125rem/1.4 DM,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;
- color:var(--link);margin-bottom:20px;
+ color:var(--link);margin-bottom:16px;
 }
-.tag:before{content:"";background:#eaa223;width:40px;height:2px;flex:none}
 .btn,.copy-chip{
  display:inline-flex;align-items:center;justify-content:center;gap:18px;
  min-height:50px;border:1px solid transparent;border-radius:6px;padding:13px 22px;
@@ -87,8 +86,7 @@ html:has(dialog[open]){overflow:hidden}
  background:linear-gradient(90deg,rgba(0,36,29,.7),rgba(0,38,31,.74) 32%,rgba(0,37,28,.69) 44%,transparent 66%);
 }
 .hero .wrap{min-height:clamp(540px,41.7vw,740px);padding-block:clamp(54px,5.2vw,100px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-.hero .tag{color:#ffca68;margin-bottom:24px;letter-spacing:.2em}
-.hero .tag:before{background:var(--mango)}
+.hero .tag{color:#ffca68;margin-bottom:20px;letter-spacing:.2em}
 h1{font-size:clamp(3.55rem,5.55vw,6.4rem);line-height:1.055;color:#fffef7}
 h1 em{display:block;font-weight:400;color:#ffca69;letter-spacing:-.05em}
 .lead{text-wrap:balance;font-size:clamp(1.1rem,1.36vw,1.32rem);font-weight:420;line-height:1.58;margin-top:24px;max-width:min(42vw,550px);color:#f3f8f4}
@@ -119,7 +117,17 @@ h1 em{display:block;font-weight:400;color:#ffca69;letter-spacing:-.05em}
 .about>div{grid-column:1/7;padding-right:5%}
 .about .translation{font-size:1.025rem;font-weight:600;line-height:1.5}
 .about p:not(.tag),.stories p,.vision p:not(.tag),.faq-answer,.contact p{color:var(--secondary)}
+.about .ajk-jump{margin-top:12px}
 .community{grid-column:7/-1}
+/* Committee roster */
+.ajk-roster{background:var(--mist);padding-block:clamp(56px,5.3vw,84px)}
+.ajk-note{grid-column:1/5}
+.ajk-note p:not(.tag){color:var(--secondary);max-width:34ch}
+.ajk-table{display:block;width:clamp(120px,11vw,160px);margin:28px 0 0 -7px}
+.ajk-list{grid-column:6/-1;margin:0;align-self:start;border-top:2px solid var(--ink)}
+.ajk-list>div{display:grid;grid-template-columns:36% 1fr;gap:10px var(--gap);padding-block:19px;border-bottom:1px solid color-mix(in srgb,var(--ink) 22%,var(--mist))}
+.ajk-list dt{font-size:.975rem;line-height:1.45;color:var(--secondary);padding-top:2px;font-weight:525}
+.ajk-list dd{grid-column:2;margin:0;font-size:clamp(1.125rem,1.45vw,1.375rem);font-weight:650;line-height:1.38;letter-spacing:-.02em;text-wrap:pretty}
 /* In all four 1080 × 1350 posters the photograph spans rows 139–770.
    Only frame that area here. Poster links display the complete originals. */
 .photo-window{position:relative;overflow:hidden;aspect-ratio:1.46;border-radius:5px;background:#ddd9ce}
@@ -338,6 +346,11 @@ footer{background:#103f42;color:var(--paper);--focus:var(--sun);padding-top:18px
  .about>div{grid-column:1/5;padding:0}
  .community{grid-column:5/-1}
  .about h2{font-size:2.2rem}
+ .ajk-note,.ajk-list{grid-column:1/-1}
+ .ajk-note{position:relative;padding-right:160px}
+ .ajk-note p:not(.tag){max-width:50ch}
+ .ajk-table{position:absolute;right:0;top:0;margin:0;width:136px}
+ .ajk-list{margin-top:12px}
  .goals-head>p{max-width:26ch}
  .pillar{grid-template-columns:34px 1fr 28px;column-gap:10px;padding-block:20px}
  .pillar-num{font-size:1.5rem}
@@ -389,8 +402,15 @@ footer{background:#103f42;color:var(--paper);--focus:var(--sun);padding-top:18px
  .directory .arr{display:block}
  .directory small{margin-top:2px}
  .about,.goals,.focus,.vision,.join,.contact{padding-block:42px}
- .about h2{font-size:clamp(1.9rem,6.8vw,2.3rem)}
+ .about h2,.ajk-note h2{font-size:clamp(1.9rem,6.8vw,2.3rem)}
  .about .translation{font-size:.96rem}
+ .ajk-roster{padding-block:42px}
+ .ajk-note{padding:0}
+ .ajk-table{display:none}
+ .ajk-list{margin:0}
+ .ajk-list>div{grid-template-columns:1fr;padding-block:15px;gap:5px}
+ .ajk-list dt{padding:0;font-size:.9375rem}
+ .ajk-list dd{grid-column:1}
  .goals-head{margin-bottom:22px}
  .pillar-grid{grid-template-columns:1fr}
  .pillar{display:grid;grid-template-columns:30px 1fr 24px;gap:10px;align-items:start}

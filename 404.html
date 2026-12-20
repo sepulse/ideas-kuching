@@ -1,34 +1,178 @@
 <!doctype html>
-<html lang="ms">
+<html lang="ms-MY">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Halaman tidak dijumpai | IDEAS Kuching</title>
+  <title>Ralat 404 — Halaman tidak dijumpai | IDEAS Kuching</title>
   <meta name="robots" content="noindex, follow">
   <meta name="theme-color" content="#073f35">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="/assets/ikon.svg">
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="preload" href="/assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/gaya.css">
   <style>
-    .notfound { min-height: 100vh; display: grid; place-items: center; padding: 3rem 1.5rem; background: var(--cream); }
-    .notfound-card { max-width: 36rem; }
-    .notfound img { height: 48px; width: auto; margin-bottom: 2.5rem; }
-    .notfound h1 { color: var(--ink); font-size: clamp(2.4rem, 7vw, 4rem); margin-bottom: 1rem; }
-    .notfound p { color: var(--secondary); font-size: 1.1rem; margin-bottom: 2rem; }
-    .notfound-code { display: inline-block; margin-bottom: 1rem; padding: .3rem .65rem; border-radius: 2px; background: var(--mango); color: var(--ink); font-weight: 700; letter-spacing: .12em; font-size: .8rem; }
+    body {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: var(--cream);
+    }
+    .nf-head {
+      background: #fff;
+      box-shadow: 0 1px 0 #00332a1a;
+    }
+    .nf-head .bar {
+      min-height: 76px;
+    }
+    .nf-main {
+      flex: 1;
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      align-items: center;
+      padding-block: clamp(48px, 7vw, 96px);
+      overflow: clip;
+    }
+    .nf-main:before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto auto;
+      width: min(42%, 520px);
+      height: 220px;
+      z-index: -1;
+      background: url(/assets/anyam.svg) top right / 52px 52px;
+      opacity: .14;
+      mask-image: radial-gradient(ellipse at top right, #000, transparent 72%);
+    }
+    .nf-card {
+      max-width: 42rem;
+    }
+    .nf-badge {
+      display: inline-block;
+      margin: 0 0 18px;
+      padding: 6px 12px;
+      border-radius: 4px;
+      background: var(--mango);
+      color: var(--ink);
+      font: 750 .8rem/1.3 DM, system-ui, sans-serif;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .nf-card h1 {
+      color: var(--ink);
+      font-size: clamp(2.35rem, 5vw, 4.1rem);
+      line-height: 1.08;
+      letter-spacing: -.04em;
+    }
+    .nf-card p:not(.nf-badge) {
+      color: var(--secondary);
+      max-width: 52ch;
+    }
+    .nf-en {
+      font-size: .96rem;
+      color: var(--secondary);
+      margin-top: 10px;
+    }
+    .nf-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 16px;
+      margin-top: 28px;
+    }
+    .nf-actions .btn {
+      gap: 12px;
+    }
+    .nf-links {
+      margin-top: 40px;
+      padding-top: 22px;
+      border-top: 1px solid #cfd8d1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 24px;
+    }
+    .nf-links span {
+      font: 750 .78rem/1.4 DM, system-ui, sans-serif;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+    .nf-links a {
+      font-size: .95rem;
+      color: var(--link);
+      text-decoration: none;
+    }
+    .nf-links a:hover {
+      color: var(--hover);
+      text-decoration: underline;
+    }
+    .nf-foot {
+      background: #061e20;
+      color: var(--paper);
+      padding-block: 14px;
+    }
+    .nf-foot .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      flex-wrap: wrap;
+    }
+    .nf-foot small {
+      color: #d6e9e3;
+      font-size: .875rem;
+    }
+    @media (max-width: 767px) {
+      .nf-head .bar { min-height: 68px; }
+      .nf-actions { flex-direction: column; align-items: stretch; }
+      .nf-actions .btn { width: 100%; }
+      .nf-links { gap: 2px 18px; margin-top: 32px; }
+      .nf-links span { flex-basis: 100%; margin-bottom: 4px; }
+    }
   </style>
 </head>
 <body>
-  <main class="notfound">
-    <div class="notfound-card">
-      <a href="/"><img src="/assets/logo.svg" width="150" height="48" alt="IDEAS Kuching"></a>
-      <span class="notfound-code">RALAT 404</span>
-      <h1>Halaman ini tidak dijumpai.</h1>
-      <p>Pautan ini mungkin sudah lapuk atau tersalah taip. Kembali ke laman utama untuk meneroka bidang fokus IDEAS Kuching.</p>
-      <a class="btn" href="/">Ke laman utama</a>
+  <header class="nf-head">
+    <div class="wrap bar">
+      <a class="brand" href="/"><img src="/assets/logo.png" width="128" height="48" alt="IDEAS Kuching"></a>
+      <div class="lang">
+        <a href="/" lang="ms-MY" hreflang="ms-MY">BM</a>
+        <span aria-hidden="true">|</span>
+        <a href="/en/" lang="en-MY" hreflang="en-MY">EN</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="nf-main">
+    <div class="wrap">
+      <div class="nf-card">
+        <p class="nf-badge">Ralat 404</p>
+        <h1>Halaman ini tidak dijumpai.</h1>
+        <p>Pautan yang anda buka mungkin sudah dialihkan, lapuk atau tersalah taip. Kembali ke laman utama untuk meneroka maklumat dan bidang fokus IDEAS Kuching.</p>
+        <p class="nf-en" lang="en-MY">The page you requested could not be found.</p>
+        <div class="nf-actions">
+          <a class="btn" href="/">Ke laman utama <svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a class="btn btn-line" href="/en/" lang="en-MY" hreflang="en-MY">English homepage</a>
+        </div>
+        <nav class="nf-links" aria-label="Pautan pantas">
+          <span>Pintasan</span>
+          <a href="/#tentang">Tentang kami</a>
+          <a href="/#jawatankuasa">Ahli Jawatankuasa</a>
+          <a href="/#program">Bidang fokus</a>
+          <a href="/#kerjasama">Hubungi</a>
+        </nav>
+      </div>
     </div>
   </main>
+
+  <footer class="nf-foot">
+    <div class="wrap">
+      <small>© 2026 Persatuan Inovasi dan Pemerkasaan Digital Kuching (IDEAS Kuching)</small>
+      <small>No. JPPM · PPM-026-13-15122026</small>
+    </div>
+  </footer>
 </body>
 </html>
